@@ -1,0 +1,113 @@
+{
+  "_readme": "Edit this file to tune the filters. All keyword matching is case-insensitive and whole-word.",
+  "defaults": {
+    "days": 60,
+    "entityType": "DOMESTIC LIMITED LIABILITY COMPANY",
+    "concurrency": 5,
+    "minConfidenceForLeads": "MEDIUM"
+  },
+  "junkKeywords": [
+    "holding", "holdings", "property", "properties", "investment", "investments",
+    "investor", "investors", "capital", "trust", "realty", "real estate", "estate",
+    "equity", "equities", "acquisition", "acquisitions", "asset", "assets",
+    "fund", "funding", "lending", "mortgage", "reit", "portfolio"
+  ],
+  "streetSuffixes": [
+    "st", "street", "ave", "avenue", "rd", "road", "blvd", "boulevard", "dr", "drive",
+    "ln", "lane", "ct", "court", "pl", "place", "way", "pkwy", "parkway", "hwy", "highway",
+    "ter", "terrace", "cir", "circle", "sq", "square", "tpke", "turnpike", "pike"
+  ],
+  "healthcareNiches": ["dental", "medical", "therapy"],
+  "nichePriority": [
+    "dental", "therapy", "medical", "roofing", "plumbing", "barber", "salon", "cafe",
+    "restaurant", "cleaning", "construction", "trucking", "law", "auto", "fitness", "consulting"
+  ],
+  "niches": {
+    "dental": ["dental", "dentist", "dentistry", "orthodontics", "orthodontic", "orthodontist", "dds", "dmd"],
+    "therapy": ["therapy", "therapies", "therapist", "therapists", "counseling", "counselling", "psychology", "psychotherapy", "psychiatry", "mental health", "behavioral", "occupational", "speech", "physical therapy"],
+    "medical": ["medical", "health", "healthcare", "clinic", "physician", "physicians", "pediatric", "pediatrics", "urgent care", "pharmacy", "wellness", "chiropractic", "chiropractor", "optical", "optometry", "vision", "home care", "home health", "nursing", "doctor", "md", "pllc"],
+    "roofing": ["roofing", "roofer", "roofers", "roof", "roofs"],
+    "plumbing": ["plumbing", "plumber", "plumbers", "drain", "drains", "rooter", "hvac", "heating", "cooling", "boiler", "boilers"],
+    "barber": ["barber", "barbers", "barbershop", "barber shop", "cuts", "fades"],
+    "salon": ["salon", "salons", "beauty", "hair", "nails", "nail", "spa", "lash", "lashes", "brow", "brows", "braids", "braiding", "esthetics", "esthetician", "wax", "waxing", "makeup", "skincare", "massage"],
+    "cafe": ["cafe", "caffe", "coffee", "tea", "boba", "juice", "smoothie", "espresso"],
+    "restaurant": ["restaurant", "pizza", "pizzeria", "grill", "kitchen", "bistro", "diner", "taco", "tacos", "sushi", "bbq", "burger", "burgers", "deli", "bakery", "catering", "eatery", "bar", "lounge", "tavern", "food", "foods", "halal", "wings", "chicken", "noodle", "noodles"],
+    "cleaning": ["cleaning", "cleaners", "cleaner", "janitorial", "maid", "maids", "laundry", "laundromat", "dry cleaning", "pressure washing", "power wash", "powerwash", "carpet", "sanitizing"],
+    "construction": ["construction", "contracting", "contractor", "contractors", "builders", "builder", "building", "remodeling", "renovation", "renovations", "carpentry", "painting", "painters", "paving", "masonry", "concrete", "flooring", "tile", "tiles", "electric", "electrical", "electrician", "landscaping", "landscape", "demolition", "handyman", "siding", "fence", "fencing", "insulation", "home improvement", "restoration", "remodel"],
+    "trucking": ["trucking", "truck", "transport", "transportation", "logistics", "freight", "hauling", "haul", "delivery", "courier", "express", "xpress", "towing", "movers", "moving", "cargo", "carrier", "dispatch", "limo", "taxi", "shipping"],
+    "law": ["law", "legal", "attorney", "attorneys", "lawyer", "lawyers", "esq", "law office", "law offices"],
+    "auto": ["auto", "automotive", "motors", "motor", "car", "cars", "collision", "tire", "tires", "mechanic", "detailing", "garage", "dealer", "autobody", "car wash"],
+    "fitness": ["fitness", "gym", "yoga", "pilates", "crossfit", "training", "trainer", "boxing", "martial arts", "karate", "athletic", "athletics", "sports", "personal training", "bootcamp"],
+    "consulting": ["consulting", "consultants", "consultant", "consultancy", "advisors", "advisory", "strategies", "marketing", "accounting", "tax", "bookkeeping", "business services", "solutions", "staffing"]
+  },
+  "directoryDomains": [
+    "yelp.com", "facebook.com", "fb.com", "instagram.com", "twitter.com", "x.com", "linkedin.com",
+    "tiktok.com", "pinterest.com", "youtube.com", "yellowpages.com", "yp.com", "bizapedia.com",
+    "opencorporates.com", "mapquest.com", "manta.com", "bbb.org", "angi.com", "angieslist.com",
+    "homeadvisor.com", "thumbtack.com", "tripadvisor.com", "doordash.com", "ubereats.com",
+    "grubhub.com", "seamless.com", "google.com", "goo.gl", "maps.app.goo.gl", "g.page", "business.site",
+    "linktr.ee", "linktree.com", "nextdoor.com", "foursquare.com", "chamberofcommerce.com",
+    "dnb.com", "zoominfo.com", "buzzfile.com", "corporationwiki.com", "opengovny.com",
+    "bloomberg.com", "alignable.com", "porch.com", "houzz.com", "healthgrades.com", "zocdoc.com",
+    "vitals.com", "psychologytoday.com", "doximity.com", "findalawyer.com", "avvo.com",
+    "justia.com", "lawyers.com", "superpages.com", "citysearch.com", "merchantcircle.com",
+    "cylex.us.com", "showmelocal.com", "local.yahoo.com", "yahoo.com", "apple.com", "waze.com",
+    "booksy.com", "vagaro.com", "fresha.com", "styleseat.com", "square.site", "squareup.com",
+    "toasttab.com", "order.online", "menupix.com", "allmenus.com", "opentable.com", "resy.com",
+    "mylocalpages.com", "usbusinesslist.com", "bizprofile.net", "nyc.gov", "ny.gov"
+  ],
+  "parkedPhrases": [
+    "this domain is for sale", "domain is for sale", "buy this domain", "domain for sale",
+    "this domain may be for sale", "is available for purchase", "domain parking", "parked domain",
+    "parked free", "this web page is parked", "account suspended", "default web page",
+    "future home of", "under construction coming soon", "website coming soon", "site not found",
+    "sedo domain parking", "hugedomains", "godaddy.com/forsale", "afternic", "namecheap parking",
+    "this site can't be reached", "default parallels plesk page", "apache2 ubuntu default page",
+    "welcome to nginx", "iis windows server"
+  ],
+  "parkedHosts": ["sedo.com", "hugedomains.com", "dan.com", "afternic.com", "parkingcrew.net", "bodis.com", "above.com", "domainmarket.com", "sav.com"],
+  "registeredAgents": {
+    "names": [
+      "LEGALZOOM", "INCFILE", "NORTHWEST REGISTERED AGENT", "NORTHWEST REGISTERED AGENTS",
+      "ZENBUSINESS", "CORPORATION SERVICE COMPANY", "CT CORPORATION", "NATIONAL REGISTERED AGENTS",
+      "REGISTERED AGENT", "UNITED STATES CORPORATION AGENTS", "INCORP SERVICES", "HARVARD BUSINESS SERVICES",
+      "COGENCY GLOBAL", "LEGALINC", "BIZFILINGS", "SWYFT FILINGS", "INCORPORATING SERVICES",
+      "PARACORP", "TRUSTED BUSINESS", "BUSINESS FILINGS", "ROCKET LAWYER", "ROCKETLAWYER",
+      "TAILORBRANDS", "CORPORATE CREATIONS", "VCORP", "STARTUPS.COM", "NEXT DAY INCORPORATION",
+      "CAPITOL SERVICES", "COMPANY FORMATION", "DOS PROCESS", "ANGELIC FILINGS", "LEGALINC CORPORATE",
+      "REGISTERED AGENTS INC", "INSTACORP", "MYCOMPANYWORKS", "DOMESTIC REGISTERED AGENT"
+    ],
+    "addressPatterns": [
+      "\\bUPS STORE\\b", "\\bREGUS\\b", "\\bPMB\\b", "\\bP\\.?\\s?O\\.?\\s?BOX\\b", "\\bMAIL ?BOX\\b",
+      "\\bWEWORK\\b", "\\bVIRTUAL OFFICE\\b", "\\bDAVINCI VIRTUAL\\b", "\\bREGISTERED AGENT\\b",
+      "\\bLEGALZOOM\\b", "\\bINCFILE\\b", "\\bNORTHWEST REGISTERED\\b", "\\bPOSTNET\\b", "\\bPAK MAIL\\b",
+      "\\bMAIL BOXES ETC\\b", "\\bEARTH CLASS MAIL\\b", "\\bIPOSTAL\\b", "\\bANYTIME MAILBOX\\b",
+      "^30 N\\.? GOULD", "^1309 COFFEEN", "^8 THE GREEN", "^1000 N\\.? WEST ST", "^1201 N\\.? ORANGE",
+      "^2140 S\\.? DUPONT", "^3500 S\\.? DUPONT", "^5900 BALCONES", "^7901 4TH ST", "^16192 COASTAL H",
+      "^651 N\\.? BROAD ST", "^251 LITTLE FALLS", "^1209 ORANGE ST", "^874 WALKER R", "^1521 CONCORD PIKE",
+      "^99 WASHINGTON AVE", "^28 LIBERTY ST", "^80 STATE ST", "^90 STATE ST", "^41 STATE ST",
+      "^1 COMMERCE PLAZA", "^300 DELAWARE AVE", "^2093 PHILADELPHIA PIKE", "^3411 SILVERSIDE",
+      "^1007 N\\.? ORANGE", "^1225 N\\.? KING", "^919 N\\.? MARKET", "^2711 CENTERVILLE", "^108 W\\.? 39TH",
+      "^1 PENN PLAZA", "^244 5TH AVE", "^1178 BROADWAY", "^45 ROCKEFELLER", "^14 WALL ST", "^100 PARK AVE",
+      "^5 PENN PLAZA", "^1345 AVENUE OF THE AMERICAS", "^1460 BROADWAY", "^2 PARK AVE", "^3 COLUMBUS CIRCLE"
+    ]
+  },
+  "thresholds": {
+    "nameStrong": 0.85,
+    "nameWeak": 0.6,
+    "addressStreetSimilarity": 0.85
+  },
+  "pricingUSD": {
+    "_note": "Approximate list prices per 1000 requests, only used for the on-screen estimate. Check Google's current pricing page; Google also gives some free monthly usage per SKU.",
+    "placesTextSearchPer1000": 32,
+    "placesDetailsPer1000": 20,
+    "aiPerRow": 0.06,
+    "placesTextSearchesPerRow": 1.6,
+    "placesDetailsPerRow": 0.7
+  },
+  "rateLimits": {
+    "placesPerSecond": 8,
+    "npiPerSecond": 4,
+    "anthropicPerSecond": 1
+  }
+}

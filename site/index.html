@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadFinder: phone and website lookup for new companies</title>
+<meta name="description" content="A Node.js command-line tool that matches newly registered New York LLCs to a phone number and website, and says “Not found” when it is unsure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3b2f'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23f3c64b' stroke-width='3'/%3E%3Cpath d='m19 19 6 6' stroke='%23f3c64b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--g:#1d3b2f;--g2:#2c5a47;--y:#f3c64b;--p:#eef2ec;--w:#fff;--t:#17231d;--m:#52635a;--l:#ccd6cd}
+*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--t);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 24px}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hd{background:var(--g);color:#fff;padding-bottom:150px}.hd a{color:#fff}
+header{display:flex;justify-content:space-between;padding:22px 0;font-weight:600}header a{font-weight:400}
+h1,h2{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,66px);margin:52px 0 18px;max-width:14em}h2{font-size:32px;margin:0 0 12px}
+.lead{max-width:36em;color:#cfe0d6;font-size:19px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--y);color:#201a05!important;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:3px}.btn:hover{background:#ffda6e}
+.demo{background:var(--w);margin-top:-100px;border:1px solid var(--l);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 20px 50px #17231d1f}
+.demo>div{padding:30px}.demo>div+div{border-left:1px solid var(--l)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:20px;margin-bottom:14px;padding:0}
+label{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--l);cursor:pointer}label input{width:20px;height:20px;accent-color:var(--g2);margin:0;flex:none}label small{display:block;color:var(--m);font-size:14px}
+#lv{font:600 52px/1 "IBM Plex Sans Condensed",sans-serif;margin:6px 0 14px}.meter{display:flex;gap:5px;margin-bottom:18px}.meter i{height:9px;flex:1;background:var(--l)}.meter i.on{background:var(--c,#2c7a55)}
+#ds{margin:0;color:var(--m)}#fl{font:500 14px "IBM Plex Mono",monospace;margin:16px 0 0}
+section{padding:72px 0 0}.pipe{list-style:none;padding:0;margin:24px 0 0;counter-reset:s}.pipe li{counter-increment:s;display:grid;grid-template-columns:44px 210px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--l)}.pipe li:before{content:counter(s);font:500 16px "IBM Plex Mono",monospace;color:var(--g2)}.pipe span{color:var(--m)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}.split p{color:var(--m);margin:0}
+pre{background:var(--g);color:#e4f0e8;margin:0;padding:24px;overflow:auto;font:14px/1.75 "IBM Plex Mono",monospace}pre b{color:var(--y);font-weight:400}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:0;margin-top:20px}td{border-top:1px solid var(--l);padding:13px 16px 13px 0;vertical-align:top}td:first-child{font:500 14px/1.8 "IBM Plex Mono",monospace;overflow-wrap:anywhere;min-width:130px}td+td{color:var(--m)}
+footer{margin-top:72px;border-top:1px solid var(--l);padding:26px 0;color:var(--m);font-size:15px}
+@media(max-width:780px){.demo,.split{grid-template-columns:minmax(0,1fr)}.demo>div+div{border-left:0;border-top:1px solid var(--l)}.pipe li{grid-template-columns:28px 1fr}.pipe span{grid-column:2}h1{margin-top:26px}}
+</style>
+</head>
+<body>
+<div class="hd"><div class="w"><header><span>LeadFinder</span><a href="https://github.com/myousuf0/lead-finder">Source on GitHub</a></header>
+<h1>A missing number beats a wrong one.</h1>
+<p class="lead">LeadFinder is a command-line tool that takes New York’s public list of registered companies and finds a phone number and website for each new LLC. If it can’t confirm a match, it says so.</p>
+<a class="btn" href="https://github.com/myousuf0/lead-finder#1-setup-beginner-steps">Set it up</a></div></div>
+<main class="w">
+<div class="demo"><div><fieldset><legend>When does it trust a match?</legend>
+<label><input type="checkbox" id="n" checked><span>Business name matches<small>Text is normalised, so “LLC” and punctuation don’t count</small></span></label>
+<label><input type="checkbox" id="a" checked><span>Address matches<small>Registered-agent and virtual offices are never used</small></span></label>
+<label><input type="checkbox" id="o"><span>Owner name matches<small>From the filing or the healthcare registry</small></span></label></fieldset></div>
+<div aria-live="polite"><div>Confidence</div><div id="lv"></div><div class="meter"><i></i><i></i><i></i></div><p id="ds"></p><p id="fl"></p></div></div>
+<section><h2>What happens to each company</h2><ol class="pipe">
+<li><strong>Filter for free</strong><span>Date, county, entity type and niche. Holding companies and address-style names are dropped.</span></li>
+<li><strong>Healthcare registry</strong><span>The free NPI Registry is checked for medical and dental names.</span></li>
+<li><strong>Google Places</strong><span>A cheap search checks the match first. The paid details call runs only if it passes.</span></li>
+<li><strong>AI search, optional</strong><span>Claude with web search, off by default, and its answer is validated before use.</span></li>
+<li><strong>Website check</strong><span>Directories, social pages and parked domains are rejected. HTTPS and mobile support are recorded.</span></li></ol></section>
+<section class="split"><div><h2>See the cost before you pay it</h2><p>A dry run calls no API and prints an estimate. Real runs ask for confirmation. Every lookup is cached, so a stopped run resumes without paying twice.</p></div>
+<pre><b># free estimate, no API calls</b>
+npm start -- --dry-run --days 60
+
+<b># small first run</b>
+npm start -- --days 60 --limit 20
+
+<b># only some trades</b>
+npm start -- --days 90 --niches roofing,salon</pre></section>
+<section><h2>What you get</h2><div class="t"><table><tr><td>hot-leads.csv</td><td>Phone found and no website</td></tr><tr><td>bad-website-leads.csv</td><td>Phone found, but the site is outdated, insecure or not mobile friendly</td></tr><tr><td>no-phone-postcard.csv</td><td>No phone found, with a mailing address</td></tr><tr><td>results.csv</td><td>Every row, with its source, confidence and notes</td></tr></table></div></section>
+</main><div class="w"><footer>Built by Muhammad Yousuf Siddiqui. Check the calling and email rules that apply to you before contacting anyone.</footer></div>
+<script>
+const L={HIGH:[3,'#2c7a55','The name matches, and so does the address or the owner. Safe to call.','Goes to the lead lists'],MEDIUM:[2,'#b9860b','Only the address or the owner matches. Confirm who you are speaking to first.','Goes to the lead lists'],LOW:[1,'#b4532a','Only the name matches. Kept for manual checking.','Stays in results.csv'],NONE:[0,'#777','Nothing trustworthy, so the phone column says “Not found”.','Stays in results.csv']};
+const g=i=>document.getElementById(i);function up(){const n=g('n').checked,x=g('a').checked||g('o').checked,k=n&&x?'HIGH':x?'MEDIUM':n?'LOW':'NONE',v=L[k];g('lv').textContent=k[0]+k.slice(1).toLowerCase();g('lv').style.color=v[1];document.querySelectorAll('.meter i').forEach((e,i)=>{e.className=i<v[0]?'on':'';e.style.setProperty('--c',v[1])});g('ds').textContent=v[2];g('fl').textContent=v[3]}
+['n','a','o'].forEach(i=>g(i).onchange=up);up();
+</script></body></html>

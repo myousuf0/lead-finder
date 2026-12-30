@@ -1,0 +1,25 @@
+{
+  "name": "lead-finder",
+  "version": "1.0.0",
+  "description": "Command-line tool that enriches newly registered New York LLCs with verified phone numbers and website status.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node enrich.js",
+    "dry-run": "node enrich.js --dry-run",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cheerio": "^1.2.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "libphonenumber-js": "^1.13.18",
+    "p-limit": "^7.3.3",
+    "string-similarity": "^4.0.4"
+  }
+}
